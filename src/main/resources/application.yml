@@ -4,16 +4,25 @@ spring:
 
   datasource:
     remote:
-      jdbc-url: jdbc:mysql://remotedb.com:3306
+      jdbc-url: jdbc:mysql://remote.com:3306
       username:
       password:
       driver-class-name: com.mysql.cj.jdbc.Driver
+      hikari:
+        maximum-pool-size: 5
+        max-lifetime: 1200000
+        keepalive-time: 300000
+        connection-test-query: SELECT 1
+
 
     local:
       jdbc-url: jdbc:mysql://localhost:3306
-      username: root
-      password:
+      username: hbstudent
+      password: hbstudent
       driver-class-name: com.mysql.cj.jdbc.Driver
+      max-lifetime: 1800000
+      keepalive-time: 600000
+      maximum-pool-size: 10
 
 server:
   port: 8089
